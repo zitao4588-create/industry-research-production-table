@@ -292,8 +292,8 @@
   - 新 run 返回的交付包目录、zvec chunk 元数据路径会按真实服务器目录生成。
 - [x] 2026-06-29 专用 Supabase project 已创建：
   - project：`industry-research-production-table`
-  - ref：`ghsyjdipofnyokbbbrdb`
-  - URL：`https://ghsyjdipofnyokbbbrdb.supabase.co`
+  - ref：`your-supabase-project-ref`
+  - URL：`https://your-supabase-project-ref.supabase.co`
   - region：`ap-southeast-1`
   - Postgres：`17.6`
 - [x] 2026-06-29 Supabase migration 已应用到专用 project：
@@ -303,7 +303,7 @@
   - `service_role` 可写入并读回 run/artifact/event/zvec chunk；smoke 事务已 rollback，未留下测试数据。
   - Advisors 只有预期 INFO：RLS enabled no policy、new unused indexes。
 - [x] 2026-06-29 轻量服务器 Supabase env 已配置并修正：
-  - 远端 env 路径：`/opt/playgamelab/industry-research/industry-research.env`。
+  - 远端 env 路径：`/etc/industry-research/industry-research.env`。
   - 已备份错误 key 版本：`industry-research.env.bak-20260628215506`。
   - 已修正 `SUPABASE_SERVICE_ROLE_KEY` 两段 JWT 拼接导致的 `401 Invalid API key`。
   - 远端 REST smoke 通过：4 张表可访问，测试写入/读回/清理通过。

@@ -53,13 +53,13 @@ Supabase 轻量 production migration 已应用到专用 project；n8n 业务流�
 
 生产运行面固定在轻量服务器：`research.playgamelab.cn` 承载前端/API，n8n 和 9router 也在轻量服务器体系内衔接。Vercel / 本机只作为预览或开发，不承载正式 run、API、交付包目录或 zvec 缓存。
 
-部署模板默认使用 `/etc/industry-research/industry-research.env`；当前轻量服务器实际生产 env 位于 `/opt/playgamelab/industry-research/industry-research.env`。`pnpm server:doctor`、`pnpm zvec:index`、`pnpm zvec:search` 可用 `AGENT_FACTORY_ENV_FILE=/path/to/file` 显式指定，手动 shell 不应假设 systemd env 会自动加载。
+部署模板默认使用 `/etc/industry-research/industry-research.env`；当前轻量服务器实际生产 env 位于 `/etc/industry-research/industry-research.env`。`pnpm server:doctor`、`pnpm zvec:index`、`pnpm zvec:search` 可用 `AGENT_FACTORY_ENV_FILE=/path/to/file` 显式指定，手动 shell 不应假设 systemd env 会自动加载。
 
 Supabase + zvec 基础设施第一版已接入代码侧：
 
 - Supabase 只作为服务端私有权威运行记录库使用，前端不直连表。
 - `AGENT_FACTORY_SUPABASE_ENABLED=true` 后，run 成功会写入 Supabase；写入失败会让 run 失败。
-- 专用 Supabase project 已创建并应用 migration：`industry-research-production-table` / `ghsyjdipofnyokbbbrdb` / `ap-southeast-1`。
+- 专用 Supabase project 已创建并应用 migration：`industry-research-production-table` / `your-supabase-project-ref` / `ap-southeast-1`。
 - Supabase run list / detail / download 是服务端优先读取路径；本地 8 文件交付包作为 fallback。
 - zvec 只是本地检索缓存，不是权威存储；删除 `.cache/industry-research-zvec` 后可用脚本从本地交付包或 Supabase artifact 重建。
 - 对外 run mode 收敛为 `public_web` / `public_web_llm` / `llm_only`；`9router`、`public_web_9router`、`deepseek` 等是兼容别名，真实 provider 信息写入 `runMetadata`。

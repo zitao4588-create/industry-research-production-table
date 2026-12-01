@@ -70,8 +70,8 @@ pnpm zvec:search --query="Amazon"
 
 Supabase 当前专用 project：
 
-- ref：`ghsyjdipofnyokbbbrdb`
-- URL：`https://ghsyjdipofnyokbbbrdb.supabase.co`
+- ref：`your-supabase-project-ref`
+- URL：`https://your-supabase-project-ref.supabase.co`
 - 服务器 env：`AGENT_FACTORY_SUPABASE_ENABLED=true`
 - secret：`SUPABASE_SERVICE_ROLE_KEY` 只放服务器 env，不写入 repo。
 

@@ -377,7 +377,7 @@
 - 原因：服务器实测 9router `no_usable_model_found`；DeepSeek 官方 API 每 run 只有数次 chat 调用，成本可忽略；`resolveOpenAICompatibleConfig` 本就以 `AGENT_FACTORY_LLM_*` 为最高优先级，无需改代码。
 - 影响：
   - 真实品类完整 run（宠物益生菌/美国 DTC）已在本机跑通：九类数据库全部非空、证据 quoteMatched 100%。
-  - 服务器启用时，只需把同样三个变量写入 `/opt/playgamelab/industry-research/industry-research.env`（改前先备份，防止再发生双 JWT 粘贴事故）。
+  - 服务器启用时，只需把同样三个变量写入 `/etc/industry-research/industry-research.env`（改前先备份，防止再发生双 JWT 粘贴事故）。
 
 ## 2026-07-05：生产 rollout 脚本按真实服务器行为加固
 
@@ -541,7 +541,7 @@
   - 新增 `@supabase/supabase-js@2.108.2` 和 `@zvec/zvec@0.5.0`。
   - 新增 `pnpm supabase:doctor` / `pnpm supabase:smoke` / `pnpm zvec:index` / `pnpm zvec:search`。
   - `AGENT_FACTORY_SUPABASE_ENABLED=true` 时，run 成功后必须写 Supabase；失败会让 run 失败。
-  - 专用 project 已创建：`industry-research-production-table` / `ghsyjdipofnyokbbbrdb`，不使用 inactive `wardrobe` project。
+  - 专用 project 已创建：`industry-research-production-table` / `your-supabase-project-ref`，不使用 inactive `wardrobe` project。
 
 ## 2026-06-26：默认业务流固定 `public_web`，LLM 只作为显式 9router / OpenAI-compatible provider
 

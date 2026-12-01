@@ -253,7 +253,7 @@
   - Agent 内部采集策略已明确：优先发现和抓取品牌/商家官网首页、collection、product、blog/FAQ/reviews/testimonials；社媒和 marketplace 页面默认排除，YouTube/Reddit 等内容生态只走官方 API。
 - 2026-07-05 生产上线 handoff（`docs/CODEX_PRODUCTION_ROLLOUT_HANDOFF.md` 的 R1-R6）已由 Codex 执行完成：
   - R1 侦察：`ssh lighthouse-lab` 可用，远端用户 `ubuntu`，`sudo-nopasswd-ok`，`industry-research.service` active，n8n 容器名 `n8n`，`/opt` 余量约 27G。
-  - R2：已把本机 `.env.local` 的 `AGENT_FACTORY_LLM_*` 三个变量幂等写入 `/opt/playgamelab/industry-research/industry-research.env`，远端备份为 `industry-research.env.bak-20260704172841`，未打印密钥。
+  - R2：已把本机 `.env.local` 的 `AGENT_FACTORY_LLM_*` 三个变量幂等写入 `/etc/industry-research/industry-research.env`，远端备份为 `industry-research.env.bak-20260704172841`，未打印密钥。
   - R3：已部署当前已提交代码 `7478af7` 到 `/opt/playgamelab/industry-research`，远端备份为 `.deploy-backups/pre-7478af7-20260704T172911Z.tar.gz`；远端 `pnpm install --frozen-lockfile`、`pnpm build`、`pnpm server:doctor`、`pnpm supabase:doctor` 通过，服务重启后公网 health 复测 `status=ok`。
   - R4：生产 `pnpm verify:9router` 真实调用 DeepSeek 官方 API 通过，`usesLocalFallback=false`，`contentLength=7334`，标题含 `deepseek-v4-flash`。
   - R5：n8n 周报 workflow `industryResearchWeeklyRerun` 已导入并激活；CLI 手动执行因 Schedule Trigger 限制失败后，按 handoff fallback 直接调用 intake webhook，生成生产 run `dtc-2026-07-04T17-32-52-910Z`，报告含「本期新增与变化」并标记服务器基线 run；Supabase n8n event 以 `n8n_execution_id=13` 记录 queued / running / completed 三态。
@@ -321,7 +321,7 @@
   - n8n 回调 route 会在 Supabase 启用时写入事件表；未启用时只完成鉴权和 payload 校验。
   - 新增 `pnpm supabase:doctor` / `pnpm supabase:smoke` / `pnpm zvec:index` / `pnpm zvec:search`。
   - zvec 使用 `@zvec/zvec@0.5.0`，默认本地目录 `.cache/industry-research-zvec/chunks`，索引历史 run 的 raw documents / report / reviewed_report。
-  - 专用 Supabase project 已创建：`industry-research-production-table`，ref `ghsyjdipofnyokbbbrdb`，URL `https://ghsyjdipofnyokbbbrdb.supabase.co`，region `ap-southeast-1`，Postgres `17.6`。
+  - 专用 Supabase project 已创建：`industry-research-production-table`，ref `your-supabase-project-ref`，URL `https://your-supabase-project-ref.supabase.co`，region `ap-southeast-1`，Postgres `17.6`。
   - `supabase/migrations/20260629_industry_research_infra.sql` 已应用到专用 project；4 张表、索引、RLS、service-role-only 权限已核查。
 - 2026-06-29 生产运行面已明确固定为轻量服务器：
   - `research.playgamelab.cn` 承载行业研究前端/API，Caddy 反代到 `127.0.0.1:3010`。
@@ -331,7 +331,7 @@
   - server env 统一支持 `/etc/industry-research/industry-research.env` 和 `AGENT_FACTORY_ENV_FILE`；手动跑 `pnpm server:doctor` / `pnpm zvec:index` / `pnpm zvec:search` 时不需要复制密钥到 repo。
   - Vercel / 本机只作为开发或预览，不承载正式 run、API、数据目录或 zvec 缓存。
 - 2026-06-29 轻量服务器 Supabase env 已接入：
-  - 远端 env 实际路径为 `/opt/playgamelab/industry-research/industry-research.env`，权限保持 `root:root 600`。
+  - 远端 env 实际路径为 `/etc/industry-research/industry-research.env`，权限保持 `root:root 600`。
   - 已修正一次 `SUPABASE_SERVICE_ROLE_KEY` 粘贴错误：原值是两个有效 JWT key 拼接在一起，导致 REST 返回 `401 Invalid API key`。
   - 修正前已备份远端 env：`industry-research.env.bak-20260628215506`。
   - 修正后在轻量服务器上完成 Supabase REST smoke：4 张表可访问，测试 run/artifact/n8n event/zvec chunk 可写可读，并已清理测试数据。
@@ -401,7 +401,7 @@
   - 单测覆盖：无搜索结果时仍会为「男士电动剃须刀」加入 Philips/Braun/Panasonic/Flyco；`AGENT_FACTORY_SOURCE_REGISTRY_JSON` 可按品类追加固定来源；旧 mock workflow 可用 `AGENT_FACTORY_SOURCE_REGISTRY_DISABLED=true` 隔离默认注册表。
 - 2026-07-06 Tavily 生产配置 + Firecrawl 接线验证：
   - 本地 `.env.local`：`AGENT_FACTORY_SEARCH_PROVIDER=tavily`、`AGENT_FACTORY_SEARCH_API_KEY` 已从 OpenClaw 配置复制；Firecrawl 非密钥配置已写入，但无 API key，`AGENT_FACTORY_FIRECRAWL_ENABLED=false`。
-  - 生产 env：轻量服务器 `/opt/playgamelab/industry-research/industry-research.env` 已写入 Tavily 三个变量和 Firecrawl 四个非密钥变量，改前备份为 `industry-research.env.bak-20260706081456`；未打印密钥。
+  - 生产 env：轻量服务器 `/etc/industry-research/industry-research.env` 已写入 Tavily 三个变量和 Firecrawl 四个非密钥变量，改前备份为 `industry-research.env.bak-20260706081456`；未打印密钥。
   - Firecrawl 官方 keyless scrape 本机实测 `POST https://api.firecrawl.dev/v2/scrape` 返回 403（IP 无 key 风控），所以不启用无 key Firecrawl，避免每轮 run 先打必失败请求。
   - `pnpm check`：通过，workspace typecheck / Vitest 8 文件 88 tests / Biome 85 文件。
   - `pnpm build`：通过，Next.js 生产构建成功。
@@ -446,7 +446,7 @@
   - `git diff --check`：提交前通过。
   - Git commit：`703e41a1627ba0425acbcbafb2f280cd8caf3ea7`。
   - `git push origin main`：通过，`main -> main`。
-  - 服务器实际目录核查：`/opt/playgamelab/industry-research` 存在，`/opt/industry-research-production-table` 不存在；`industry-research.service` 使用该实际目录和 `/opt/playgamelab/industry-research/industry-research.env`。
+  - 服务器实际目录核查：`/opt/playgamelab/industry-research` 存在，`/opt/industry-research-production-table` 不存在；`industry-research.service` 使用该实际目录和 `/etc/industry-research/industry-research.env`。
   - 部署前备份已生成：`.deploy-backups/pre-703e41a-20260629T114634Z.tar.gz`。
   - 远端非删除式同步完成，保留 root-owned production env、依赖目录和运行数据目录。
   - 远端 `pnpm install --frozen-lockfile`：通过。
@@ -481,7 +481,7 @@
   - Biome：检查 60 个文件，无需修复
   - `pnpm probe:9router`：本地无 `.env.local` / provider key，按预期返回 `skipped_missing_api_key`；未能在本机确认 live chat 可用。
 - 2026-06-29 Supabase + zvec 本地验证：
-  - Supabase project 创建费用查询结果为 `0` monthly；已创建专用 project `ghsyjdipofnyokbbbrdb`。
+  - Supabase project 创建费用查询结果为 `0` monthly；已创建专用 project `your-supabase-project-ref`。
   - Supabase MCP 只读核查通过：project 状态 `ACTIVE_HEALTHY`，Postgres `17.6`。
   - migration 已应用：4 张行业研究表存在，RLS 全部开启，policy 为空，`anon` / `authenticated` 表级 SELECT/INSERT/UPDATE/DELETE 全部 false，`service_role` 全部 true。
   - 发现并修正 `industry_research_n8n_events_id_seq` 默认 PUBLIC 权限；修正后 `anon` / `authenticated` 对 sequence 的 USAGE/SELECT/UPDATE 全部 false，`service_role` 为 true。
@@ -498,7 +498,7 @@
   - `pnpm server:doctor` 本机模拟通过；Supabase 未启用时只给 warning，不打印 secret。
   - `pnpm server:doctor` 可用于服务器侧检查，但本机默认不应创建 `/var/lib/industry-research`。
 - 2026-06-29 轻量服务器 Supabase env 验证：
-  - 已通过 SSH 核查 `/opt/playgamelab/industry-research/industry-research.env`，Supabase project ref、URL、service role key 均已配置。
+  - 已通过 SSH 核查 `/etc/industry-research/industry-research.env`，Supabase project ref、URL、service role key 均已配置。
   - 远端 smoke 脚本通过：`industry_research_runs`、`industry_research_artifacts`、`industry_research_n8n_events`、`industry_research_zvec_chunks` 全部可由 service role 访问。
   - smoke 写入的测试数据已清理，4 张表测试计数均为 `0`。
 - 2026-06-29 轻量服务器最小同步验证：
