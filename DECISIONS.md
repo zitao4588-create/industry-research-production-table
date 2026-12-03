@@ -1,6 +1,17 @@
 # 决策记录
 
-更新时间：2026-07-14
+更新时间：2026-07-15
+
+## 2026-07-15：停止项目建设，保留 UI 与工程资产
+
+- 决策：行业研究生产台作为产品验证判定失败，停止继续建设 Industry Research OS；当前无 active build Goal，不再扩品类、provider、数据库、n8n、采集链路、报告能力或商业化验证。
+- 决策：完成等级固定为工程 C3、产品未达到 C4/C5。已有部署、测试、证据门禁和运行契约属于工程事实，但不能替代真实用户完成核心流程、持续使用、付费价值或稳定跨品类交付证据。
+- 决策：M6.2、G11、真实卖家反馈、付费试单和新的 live benchmark 关闭，不再作为未来解冻条件；历史记录继续保留用于复盘。
+- 决策：UI 作为主要可复用成果保留，并分成两代：Research Ledger 完整控制台，以及输入 → 运行 → 报告/失败的单一三步流程。统一入口为 `docs/ui-reference/README.md`。
+- 决策：当前不把现有 UI 抽成共享组件包。`SimpleResearch.tsx`、`globals.css` 与行业研究合同耦合较深；未来新项目应先复用视觉 token、信息架构和签名组件，出现第二个真实复用案例后再评估通用化。
+- 决策：“项目失败”不自动授权删除仓库、删除数据、清理密钥、关闭服务、commit、push 或部署。现有生产和历史运行状态保持原样；任何下线或归档动作必须单独确认。
+- 原因：项目已经形成较完整的技术 C3，但多品类 benchmark、长期商业化冻结和未进入真实用户验证共同说明工程投入没有转化为 C4/C5 产品证据。继续修补会扩大沉没成本，无法替代需求验证。
+- 影响：后续默认只读保留与按需 UI 复用，不再从历史 TODO 自动恢复建设任务。
 
 ## 2026-07-14：公开报告只展示已确认发现，失败运行不得伪装成报告
 
@@ -463,8 +474,8 @@
 
 ## 2026-06-29：提交后的生产部署采用非删除式同步，不在服务器上 git pull
 
-- 决策：本轮 `703e41a` 推送后，轻量服务器部署不使用 `git pull`，而是对 `/opt/playgamelab/industry-research` 做非删除式 `rsync` 同步，并明确排除 `.git`、生产 env、依赖目录、构建缓存、运行输出和本地工具/草稿目录。
-- 原因：远端实际部署目录不是 Git 仓库；同时生产 env 为 root-owned 文件，运行数据在 `/opt/playgamelab/industry-research-data`，使用删除式同步或整目录覆盖会增加误删配置/数据的风险。
+- 决策：本轮 `703e41a` 推送后，轻量服务器部署不使用 `git pull`，而是对 `/srv/industry-research` 做非删除式 `rsync` 同步，并明确排除 `.git`、生产 env、依赖目录、构建缓存、运行输出和本地工具/草稿目录。
+- 原因：远端实际部署目录不是 Git 仓库；同时生产 env 为 root-owned 文件，运行数据在 `/var/lib/industry-research-data`，使用删除式同步或整目录覆盖会增加误删配置/数据的风险。
 - 影响：
   - 每次部署前先生成 `.deploy-backups/<timestamp>.tar.gz` 源码备份。
   - 服务器上的 `industry-research.env*`、`node_modules`、运行数据和 `.deploy-backups` 不由 rsync 覆盖或删除。
@@ -514,7 +525,7 @@
 
 ## 2026-06-29：远端部署先做基础设施最小同步
 
-- 决策：轻量服务器 `/opt/playgamelab/industry-research` 当前已有旧版线上代码，本轮只同步 Supabase、zvec、server doctor、env/docs/deploy 模板等基础设施相关文件，不整仓覆盖。
+- 决策：轻量服务器 `/srv/industry-research` 当前已有旧版线上代码，本轮只同步 Supabase、zvec、server doctor、env/docs/deploy 模板等基础设施相关文件，不整仓覆盖。
 - 原因：本地工作区同时存在 UI、Remotion、WorkBuddy 等无关改动；整仓同步会把尚未验收的前端/视频改动混进生产运行面。
 - 影响：
   - 远端同步前后都需要跑 `pnpm server:doctor`、`pnpm supabase:doctor`、`pnpm supabase:smoke`、`pnpm zvec:index`、`pnpm zvec:search --query=Amazon`。

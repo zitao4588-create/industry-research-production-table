@@ -1,8 +1,21 @@
 # TODO
 
-更新时间：2026-07-14
+更新时间：2026-07-15
+
+## 当前活动边界
+
+- 项目作为产品验证已于 2026-07-15 确认失败并停止继续建设，当前没有 active build Goal。
+- 下方历史 TODO 和完成记录继续保留用于复盘；其中尚未勾选的工程、provider、benchmark、用户外联和商业化事项不再构成活动 backlog。
+- 不删除代码、不自动下线生产、不重跑 live benchmark、不继续 M6.2/G11，也不提前抽象共享组件库。
+- 后续唯一可恢复方向是：新项目明确需要时，从 `docs/ui-reference/README.md` 选择并适配 UI 资产。
 
 ## 已完成
+
+- [x] 2026-07-15 产品失败收口与 UI 资产归档：
+  - 明确结论为“产品验证失败、工程 C3 事实保留、产品未达到 C4/C5”，停止继续扩建 Industry Research OS。
+  - 新增 `docs/ui-reference/README.md`，分开整理 Research Ledger 完整控制台与单一三步流程，记录设计 token、交互模式、移动端策略、源码索引和复用边界。
+  - 当前生产、代码和历史数据保持原样；本轮没有删除、下线、commit、push、部署或外部沟通。
+  - M6.2、G11、真实卖家反馈、付费试单和新的 live benchmark 统一关闭，不再作为本项目验收项。
 
 - [x] 2026-07-14 公开失败报告 fail-closed 修复、推送与生产部署：
   - 公开报告 API 升级为 v3，只展示 reviewed report 中的已确认竞品与机会；技术失败或证据不足时全部公开结果计数归零。
@@ -141,7 +154,7 @@
 - [x] M5.3：旧 8 文件、公开分享、详情、下载、replay 鉴权和公开字段白名单兼容验收通过；replay 未实际执行。
 - [x] M5.4：提交 `598f628` 已推送 main；生产备份、残留文件可逆归档、非删除部署、build/doctor/service/health/UI/API/security canary 全部通过，达到 C3。未执行 migration/backfill、付费/live crawl、replay 或外联。
 - [x] M6.1：完成 3–5 名目标用户的本地验证方案，定义独立任务、成功/失败指标、隐私边界、记录字段和停止条件；没有联系用户或人工补充行业数据。
-- [ ] M6.2（awaiting L5）：用户确认参与者与沟通渠道后，邀请 3–5 名目标用户参加独立测试；不公开招募、不群发、不收集私人业务数据。
+- [x] M6.2 已关闭：项目于 2026-07-15 停止继续建设，不再邀请用户测试或执行外联。
 
 - [x] 分支工作入口收束到 `main`；所有历史分支提交已合并，M1–M5.4 由提交 `598f628` 收口并推送 `origin/main`。
 - [x] 报告决策模型拆分为研究就绪度与商业化评估；证据不足不再自动生成停止项目结论。
@@ -153,12 +166,12 @@
 - [x] G12 决策范围已纠正：`evidence_pipeline_blocked` 只表示证据流水线受阻，商业化状态为 `not_evaluated`，不再自动生成停止项目结论。
 - [x] 复用洗碗机现有产物，完成 claim、quote、机会假设与报告决策修复；不再新增品类 benchmark。
 - [x] M5.1 让 Planner 与现有 `ResearchWorkflowInput` / public workflow 以模块化异步阶段衔接，不把大行业重新塞进单次 300 秒同步 run。
-- [ ] G11 已由用户明确跳过；仅在用户主动重新开放真实用户验证并确认联系与隐私边界后，才找目标用户复验。当前维持 C3，不标记 C4。
-- [ ] 根据真实手机阅读反馈决定是否继续压缩完整报告的证据索引章节；当前工程验收已通过，但报告内容本身仍很长。
+- [x] G11 已归档关闭：不再恢复真实用户外联，当前维持 C3，不标记 C4。
+- [x] 手机报告继续压缩已取消：保留现状作为 UI 参考，不再为本项目追加产品优化。
 
-- [ ] 将目标生成数与单轮 crawl cap 对齐，避免 11 个目标中最后 3 个被记为 `TARGET_CAP_EXCEEDED`。
-- [ ] 修正 health 中仍偏历史的 provider 展示文案，使其明确显示阿里云 MaaS 免费模型池，而不是泛化的 `9router_or_openai_compatible`。
-- [ ] 当前仅 C3；在真实用户能自行完成核心流程前，不标记 C4，在出现实际使用/收益证据前不标记 C5。
+- [x] crawl cap 对齐不再实施：作为历史已知问题保留，不进入活动 backlog。
+- [x] health provider 文案修正不再实施：作为历史技术债保留，不进入活动 backlog。
+- [x] 最终完成等级固定为工程 C3、产品未达到 C4/C5；项目停止后不再尝试升级完成等级。
 
 - [x] 2026-07-10 核心 3 品类证据质量内部修复完成本地 C2：
   - A 正文清洗：新增确定性 HTML/Markdown/text 清洗器，保留 `originalText`，输出 removed/residual audit；去除图片 target、导航、隐私/法律声明、浏览器扩展错误、重复 CTA/模板和已知页脚。
@@ -346,7 +359,7 @@
 - [x] 2026-06-29 P0/P1/P2 提交、推送和轻量服务器部署完成：
   - 提交：`703e41a1627ba0425acbcbafb2f280cd8caf3ea7 feat: harden industry research production baseline`。
   - 已推送 `origin/main`。
-  - 生产目录 `/opt/playgamelab/industry-research` 已非删除式同步，保留 `industry-research.env*`、`node_modules`、运行数据和本地工具目录。
+  - 生产目录 `/srv/industry-research` 已非删除式同步，保留 `industry-research.env*`、`node_modules`、运行数据和本地工具目录。
   - 部署前备份：`.deploy-backups/pre-703e41a-20260629T114634Z.tar.gz`。
   - 远端 `pnpm install --frozen-lockfile`、`pnpm build`、按 systemd env 加载的 `pnpm server:doctor`、`pnpm supabase:doctor`、`pnpm supabase:smoke` 均通过。
   - `industry-research.service` 已重启并保持 active；公网 `/api/health` 和 `/industry-research` 可访问。
@@ -380,14 +393,14 @@
 - [x] 2026-07-05 GitHub 推送完成：`origin/main` 已包含研究价值阶段提交（`7c07af5`）。
 - [x] 2026-07-05 生产部署与 n8n 导入完成：已按 **`docs/CODEX_PRODUCTION_ROLLOUT_HANDOFF.md`** 执行 R1-R6，写入生产 LLM env、部署 `7478af7`、验证生产 DeepSeek、导入并激活 `industryResearchWeeklyRerun`、生成生产基线 run `dtc-2026-07-04T17-32-52-910Z`、完成 zvec 增量索引。R7 文档回写和提交由本轮收尾完成。
 - [x] 2026-07-06 UI 统一版 D1/D2 完成：部署 `main` 到轻量服务器并完成线上端到端验证；本轮又把根路由 `/` 改成 redirect 到 `/industry-research`。
-- [ ] 保持商业化冻结，不扩品类、provider、数据库、n8n 或新基础设施；Serper/YouTube/Reddit 等凭据扩充不再是当前待办。
-- [ ] 不自动重跑 live benchmark。若未来要申请解冻，先重新预注册同一核心 3 品类、同一硬门槛和费用/时间上限，再取得新的付费调用确认。
-- [ ] 未来受控复跑只验证三件尚未由旧样例证明的事：真实 run 是否实际抓到每品类至少 1 个深页；新 extraction 是否写入声明级完整性元数据；至少 2/3 品类是否达到 ≥70% full 和 ≥70 分。
-- [ ] 当前未 commit、push 或部署；如需进入 L3/L4，必须由用户明确指定具体 commit、push 或部署动作。
+- [x] 商业化冻结已转为项目停止：不扩品类、provider、数据库、n8n 或新基础设施。
+- [x] live benchmark 永久关闭为本项目活动任务；不再申请解冻或付费复跑。
+- [x] 深页、声明完整性和 2/3 品类门槛保留为历史复盘标准，不再执行受控复跑。
+- [x] 本次收尾保持 L2：没有 commit、push 或部署；未来任何 L3/L4 动作仍需用户明确指定。
 
 ## 下一步建议
 
-1. 保留当前离线 replay、scorecard 和 fixtures 作为恢复入口；不再用报告篇幅、数据库行数或单条 quote 命中替代证据质量。
-2. 在没有新的预算授权前暂停真实 API benchmark；不得用旧的 L2-L4 授权推断付费调用许可。
-3. 商业化结论维持“冻结 / 不可对外付费交付”；内部修复 C2 不等于产品已达到 C4/C5。
-4. 用户已取消真实卖家反馈和付费试单板块；下一轮若没有新的方向变化，只需从本 TODO 的受控复跑条件恢复，不重做扩建路线图。
+1. 保留仓库、生产事实、离线 replay、scorecard、fixtures 和失败证据，作为复盘材料，不继续运行。
+2. 新产品需要研究类 UI 时，从 `docs/ui-reference/README.md` 先选择完整控制台或单一三步流程，不直接复制整个应用。
+3. 只有出现第二个真实复用项目后，再评估抽取共享组件；当前不建设通用 UI 包。
+4. 如果未来决定下线生产、归档仓库或处理密钥，单独建立只读盘点任务并取得明确权限。

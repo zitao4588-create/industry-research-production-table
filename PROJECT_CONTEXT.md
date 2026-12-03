@@ -1,10 +1,17 @@
 # 项目上下文
 
-更新时间：2026-07-14
+更新时间：2026-07-15
 
 ## 当前项目目标
 
-行业研究生产台是从 `agent-factory` 拆出的独立项目。当前上位产品方向已升级为 Industry Research OS：接收完整行业和研究坐标，先由 Industry Planner 生成分类、产业链、价格带、渠道、需求、商业模式、监管、来源角色、覆盖矩阵和抽样计划，再把现有采集、证据校验、研究模块、报告和持续更新能力接入下游。电商竞品研究保留为其中一个研究模块，不再作为整个产品的上位定义。
+行业研究生产台是从 `agent-factory` 拆出的独立项目，历史上从电商竞品研究扩展为 Industry Research OS。2026-07-15 用户确认该项目作为产品验证已经失败，停止继续建设；原因不是单一代码故障，而是长期工程投入没有形成 C4/C5 的真实用户使用、付费价值或稳定跨品类交付证据。
+
+当前目标不再是扩建 Industry Research OS，而是：
+
+- 冻结产品和商业化建设，不再追加品类、provider、数据库、自动化或新基础设施。
+- 保留已有代码、生产事实、运行证据和失败记录，不把冻结解释为自动删除或下线。
+- 把仍有价值的 UI 设计、交互模式和工程经验整理为参考资产，供未来新项目按需复用。
+- UI 资产入口为 `docs/ui-reference/README.md`。
 
 ## 当前技术栈
 
@@ -17,6 +24,12 @@
 - LLM 统一走 OpenAI-compatible 配置；UI 默认业务流为 `public_web_llm`，当前生产最近一次受控 canary 使用阿里云 MaaS 免费模型池，生产/付费交付仍必须确认自付费 provider；n8n 周报走低成本 `public_web`
 
 ## 当前真实状态
+
+- 2026-07-15 项目去留已收口：
+  - 产品验证结论为失败，当前无 active build Goal；完成等级保持“工程 C3、产品未达到 C4/C5”，不再用后续工程补丁掩盖缺少真实用户和商业证据的问题。
+  - 现有多品类 benchmark、G12 早停、M6.2 未执行和长期商业化冻结共同构成停止继续投入的依据；不再启动新的 live benchmark、真实用户外联或付费试单。
+  - UI 被确认为可复用资产，分为 Research Ledger 完整控制台和单一三步流程两代；已新增 `docs/ui-reference/README.md` 统一索引视觉、组件、交互、移动端和复用边界。
+  - 本次收尾仅修改文档，没有删除代码、修改业务实现、下线生产、写数据库、commit、push 或部署。生产与历史运行状态保持原样，后续如需下线必须单独授权并先做只读盘点。
 
 - 2026-07-14 公开报告失败态与跨品类门禁已部署生产，完成等级 C3：
   - 根因已确认：旧公开摘要直接统计数据库候选和原始 evidence；来源相关性又把 `market` 中的“线上电商 / DTC”等宽泛词当作品类信号，导致技术失败的冰箱 run 仍展示无关物流软件竞品。
@@ -254,7 +267,7 @@
 - 2026-07-05 生产上线 handoff（`docs/CODEX_PRODUCTION_ROLLOUT_HANDOFF.md` 的 R1-R6）已由 Codex 执行完成：
   - R1 侦察：`ssh lighthouse-lab` 可用，远端用户 `ubuntu`，`sudo-nopasswd-ok`，`industry-research.service` active，n8n 容器名 `n8n`，`/opt` 余量约 27G。
   - R2：已把本机 `.env.local` 的 `AGENT_FACTORY_LLM_*` 三个变量幂等写入 `/etc/industry-research/industry-research.env`，远端备份为 `industry-research.env.bak-20260704172841`，未打印密钥。
-  - R3：已部署当前已提交代码 `7478af7` 到 `/opt/playgamelab/industry-research`，远端备份为 `.deploy-backups/pre-7478af7-20260704T172911Z.tar.gz`；远端 `pnpm install --frozen-lockfile`、`pnpm build`、`pnpm server:doctor`、`pnpm supabase:doctor` 通过，服务重启后公网 health 复测 `status=ok`。
+  - R3：已部署当前已提交代码 `7478af7` 到 `/srv/industry-research`，远端备份为 `.deploy-backups/pre-7478af7-20260704T172911Z.tar.gz`；远端 `pnpm install --frozen-lockfile`、`pnpm build`、`pnpm server:doctor`、`pnpm supabase:doctor` 通过，服务重启后公网 health 复测 `status=ok`。
   - R4：生产 `pnpm verify:9router` 真实调用 DeepSeek 官方 API 通过，`usesLocalFallback=false`，`contentLength=7334`，标题含 `deepseek-v4-flash`。
   - R5：n8n 周报 workflow `industryResearchWeeklyRerun` 已导入并激活；CLI 手动执行因 Schedule Trigger 限制失败后，按 handoff fallback 直接调用 intake webhook，生成生产 run `dtc-2026-07-04T17-32-52-910Z`，报告含「本期新增与变化」并标记服务器基线 run；Supabase n8n event 以 `n8n_execution_id=13` 记录 queued / running / completed 三态。
   - R6：远端 `pnpm zvec:index` 通过，runCount 9、chunkCount 258、upsertedChunkCount 56、Supabase metadata rows 56、warnings 空；`industry_research_zvec_chunks` 中新 run 有 56 行 metadata。
@@ -360,8 +373,8 @@
 - 2026-06-29 本轮 P0/P1/P2 准生产优化已提交、推送并部署到轻量服务器：
   - Git 提交：`703e41a1627ba0425acbcbafb2f280cd8caf3ea7`，提交信息 `feat: harden industry research production baseline`。
   - 已推送 `origin/main`。
-  - 生产部署目录：`/opt/playgamelab/industry-research`；实际服务仍由 `industry-research.service` 从该目录启动。
-  - 部署前备份：`/opt/playgamelab/industry-research/.deploy-backups/pre-703e41a-20260629T114634Z.tar.gz`。
+  - 生产部署目录：`/srv/industry-research`；实际服务仍由 `industry-research.service` 从该目录启动。
+  - 部署前备份：`/srv/industry-research/.deploy-backups/pre-703e41a-20260629T114634Z.tar.gz`。
   - 远端目录不是 Git 仓库，因此本轮采用非删除式 `rsync` 同步已提交代码，明确排除 `.git`、`.env.local`、`industry-research.env*`、`node_modules`、构建缓存、运行输出和本地工具目录。
   - 远端 `pnpm install --frozen-lockfile`、`pnpm build`、按 systemd env 加载的 `pnpm server:doctor`、`pnpm supabase:doctor`、`pnpm supabase:smoke` 均通过。
   - 生产 `industry-research.service` 已重启并保持 active；本机和公网 health 均返回 `status=ok`。
@@ -446,7 +459,7 @@
   - `git diff --check`：提交前通过。
   - Git commit：`703e41a1627ba0425acbcbafb2f280cd8caf3ea7`。
   - `git push origin main`：通过，`main -> main`。
-  - 服务器实际目录核查：`/opt/playgamelab/industry-research` 存在，`/opt/industry-research-production-table` 不存在；`industry-research.service` 使用该实际目录和 `/etc/industry-research/industry-research.env`。
+  - 服务器实际目录核查：`/srv/industry-research` 存在，`/opt/industry-research-production-table` 不存在；`industry-research.service` 使用该实际目录和 `/etc/industry-research/industry-research.env`。
   - 部署前备份已生成：`.deploy-backups/pre-703e41a-20260629T114634Z.tar.gz`。
   - 远端非删除式同步完成，保留 root-owned production env、依赖目录和运行数据目录。
   - 远端 `pnpm install --frozen-lockfile`：通过。
@@ -504,10 +517,10 @@
 - 2026-06-29 轻量服务器最小同步验证：
   - 已同步 68 个基础设施相关路径，并在远端保存备份：`.deploy-backups/minimal-infra-sync-before-20260629060251.tar.gz`。
   - `pnpm install --frozen-lockfile`：通过，新增 Supabase/zvec 依赖安装完成。
-  - `pnpm server:doctor`：通过，runs dir `/opt/playgamelab/industry-research-data/runs`，zvec dir `/opt/playgamelab/industry-research-data/zvec`。
+  - `pnpm server:doctor`：通过，runs dir `/var/lib/industry-research-data/runs`，zvec dir `/var/lib/industry-research-data/zvec`。
   - `pnpm supabase:doctor`：通过。
   - `pnpm supabase:smoke`：通过，8 类 artifact 写入读回成功。
-  - `pnpm zvec:index`：首次因空 collection 目录打开失败；改远端 env `AGENT_FACTORY_ZVEC_DIR=/opt/playgamelab/industry-research-data/zvec/industry-research-chunks` 后进入下一步。
+  - `pnpm zvec:index`：首次因空 collection 目录打开失败；改远端 env `AGENT_FACTORY_ZVEC_DIR=/var/lib/industry-research-data/zvec/industry-research-chunks` 后进入下一步。
   - `pnpm zvec:index`：随后因历史本地 run 不存在于 Supabase 触发 `industry_research_zvec_chunks_run_id_fkey`；脚本已修复为跳过缺失 Supabase run 的 metadata upsert。
   - `pnpm zvec:index` 复测通过：runCount 5，chunkCount 74，deployment smoke run 的 metadata rows 14。
   - `pnpm zvec:search --query=deployment-api-smoke` 复测通过，可检索到 deployment smoke run 的 report / reviewed_report chunk。
@@ -553,6 +566,9 @@
 
 ## 当前限制
 
+- 项目已经停止继续产品建设；旧 TODO 中未完成的 M6.2、G11、provider、采集和报告优化均视为历史待办，不是当前 active backlog。
+- 只有未来某个新项目明确选择复用 UI 时，才从 `docs/ui-reference/README.md` 恢复设计资产；不为本项目提前抽共享组件库。
+- “项目失败”不自动授权删除仓库、关闭线上服务、删除生产数据、撤销账号或清理密钥；这些操作必须作为独立任务确认。
 - 不做登录。
 - 不做支付。
 - 不做复杂多租户。
